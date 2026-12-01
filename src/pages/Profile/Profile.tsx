@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import './Profile.css';
+import Button from '../../components/Button/Button';
+import Combo from '../../components/Combo/Combo';
+import ProfileField from '../../components/ProfileField/ProfileField';
 
 const initial = {
   fullName: 'Amiri',
@@ -19,6 +22,14 @@ const Profile: React.FC = () => {
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((s) => ({ ...s, [e.target.name]: e.target.value }));
 
+  const [gender, setGender] = useState("");
+
+  const genderOptions = [
+    { value: "male", text: "Male" },
+    { value: "female", text: "Female" },
+    { value: "other", text: "Other" },
+  ];
+
   return (
     <div className="profile-page">
       <header className="profile-header">
@@ -31,59 +42,41 @@ const Profile: React.FC = () => {
             <p className="profile-email">Amiri@gmail.com</p>
           </div>
           <div className="profile-actions">
-            <button className="btn primary" onClick={() => setEditing((v) => !v)}>
-              {editing ? 'Save' : 'Edit'}
-            </button>
+            <Button
+              label={editing ? 'Save' : 'Edit'}
+              onClick={() => setEditing((value) => !value)}
+            />
           </div>
         </div>
       </header>
 
       <main className="profile-content">
         <form className="profile-form" onSubmit={(e) => e.preventDefault()}>
-          <div className="row">
-            <label>Full Name</label>
-            <input name="fullName" value={form.fullName} onChange={onChange} disabled={!editing} placeholder="Your Full Name" />
-          </div>
+          <ProfileField label="Full Name" name="fullName" value={form.fullName} onChange={onChange} disabled={!editing} placeholder="Your Full Name" />
+          <ProfileField label="Nick Name" name="nickName" value={form.nickName} onChange={onChange} disabled={!editing} placeholder="Your Nick Name" />
 
           <div className="row">
-            <label>Nick Name</label>
-            <input name="nickName" value={form.nickName} onChange={onChange} disabled={!editing} placeholder="Your Nick Name" />
-          </div>
-
-          <div className="row">
-            <label>Gender</label>
+            {/* <label>Gender</label>
             <select name="gender" value={form.gender} onChange={onChange} disabled={!editing}>
               <option value="">Select</option>
               <option>Female</option>
               <option>Male</option>
               <option>Other</option>
-            </select>
+            </select> */}
+            <Combo
+              label='Gender'
+              options={genderOptions}
+              value={gender}
+              onChange={setGender}
+              disabled={!editing}
+            />
           </div>
 
-          <div className="row">
-            <label>Country</label>
-            <input name="country" value={form.country} onChange={onChange} disabled={!editing} placeholder="Country" />
-          </div>
-
-          <div className="row">
-            <label>Language</label>
-            <input name="language" value={form.language} onChange={onChange} disabled={!editing} placeholder="Language" />
-          </div>
-
-          <div className="row">
-            <label>Time Zone</label>
-            <input name="timeZone" value={form.timeZone} onChange={onChange} disabled={!editing} placeholder="Time Zone" />
-          </div>
-
-          <div className="row">
-            <label>Email Address</label>
-            <input name="email" value={form.email} onChange={onChange} disabled={!editing} placeholder="Email Address" />
-          </div>
-
-          <div className="row">
-            <label>Phone No</label>
-            <input name="phoneNo" value={form.phoneNo} onChange={onChange} disabled={!editing} placeholder="Phone No" />
-          </div>
+          <ProfileField label="Country" name="country" value={form.country} onChange={onChange} disabled={!editing} placeholder="Country" />
+          <ProfileField label="Language" name="language" value={form.language} onChange={onChange} disabled={!editing} placeholder="Language" />
+          <ProfileField label="Time Zone" name="timeZone" value={form.timeZone} onChange={onChange} disabled={!editing} placeholder="Time Zone" />
+          <ProfileField label="Email Address" name="email" value={form.email} onChange={onChange} disabled={!editing} placeholder="Email Address" />
+          <ProfileField label="Phone No" name="phoneNo" value={form.phoneNo} onChange={onChange} disabled={!editing} placeholder="Phone No" />
 
           {/* <section className="email-section">
             <h4>My email Address</h4>

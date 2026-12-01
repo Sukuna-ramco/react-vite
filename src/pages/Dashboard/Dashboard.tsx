@@ -1,5 +1,6 @@
 import React from 'react';
 import './Dashboard.css';
+import ProductCard from '../../components/ProductCard/ProductCard';
 
 const products = [
   { id: 1, name: 'Product A', price: '$29', img: '/images/product-1.jpg' },
@@ -23,41 +24,13 @@ const Dashboard: React.FC = () => {
         gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
         gap: 16,
       }}>
-        {products.map(p => (
-          <div key={p.id} style={{
-            background: '#fff',
-            borderRadius: 8,
-            padding: 12,
-            boxShadow: '0 6px 18px rgba(0,0,0,0.04)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
-            alignItems: 'center'
-          }}>
-            <div style={{
-              width: 120,
-              height: 80,
-              background: '#f1f5ff',
-              borderRadius: 6,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden'
-            }}>
-              <img src={p.img} alt={p.name} style={{ maxWidth: '100%', maxHeight: '100%' }} />
-            </div>
-            <div style={{ fontWeight: 600 }}>{p.name}</div>
-            <div style={{ color: '#666' }}>{p.price}</div>
-            <button style={{
-              marginTop: 8,
-              padding: '8px 12px',
-              borderRadius: 8,
-              border: 'none',
-              background: '#3f7bff',
-              color: '#fff',
-              cursor: 'pointer'
-            }}>Buy</button>
-          </div>
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            name={product.name}
+            price={product.price}
+            image={product.img}
+          />
         ))}
       </div>
     </section>

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import Button from '../components/Button/Button';
-import TextBox from '../components/Textbox/TextBox';
+import Button from '../../components/Button/Button';
+import TextBox from '../../components/Textbox/TextBox';
 // import Carousel from '../components/Carousel/Carousel';
-import Slider from '../components/Slider/Slider';
+import Slider from '../../components/Slider/Slider';
 import './Login.css';
 
 const Login: React.FC<{ onLogin: () => void }> = ({ onLogin }) => {

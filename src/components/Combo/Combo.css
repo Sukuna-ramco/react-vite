@@ -1,0 +1,35 @@
+.combo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.combo-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.combo-select {
+  padding: 10px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+  cursor: pointer;
+}
+
+.combo-select:hover {
+  border-color: #888;
+}
+
+.combo-select:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.25);
+}
+
+.combo-select option {
+  padding: 10px;
+}

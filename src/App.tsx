@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import Login from './pages/Login';
+import Login from './pages/Login/Login';
 import Profile from './pages/Profile/Profile';
 import MainLayout from './pages/layouts/MainLayout';
 import Dashboard from './pages/Dashboard/Dashboard';

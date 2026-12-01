@@ -2,7 +2,7 @@ import "./Button.css";
 
 interface ButtonProps {
   label: string;
-  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   type?: "contained" | "outlined" | "text";
   disabled?: boolean;
   className?: string;
